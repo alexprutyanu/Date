@@ -231,6 +231,7 @@
 <body>
 
     <div class="card-container">
+        <!-- Экран формы -->
         <form id="dateForm" onsubmit="submitForm(event)">
             <div class="heart-container">
                 <div class="heart-icon">❤️</div>
@@ -240,11 +241,13 @@
             <h1>привет, кися</h1>
             <p class="subtitle">Официальный сервис планирования свиданий</p>
 
+            <!-- 1. Выбор даты -->
             <div class="form-group">
                 <label for="dateInput">1. выбери день, когда ты свободна:</label>
                 <input type="date" id="dateInput" required>
             </div>
 
+            <!-- 2. Выбор деятельности (ОБНОВЛЕННЫЕ КАТЕГОРИИ) -->
             <div class="form-group">
                 <label>2. что будем делать:</label>
                 <div class="activities-grid">
@@ -253,12 +256,12 @@
                         🍿 смотрим киношки
                     </label>
                     <label class="activity-option" onclick="selectActivity(this)">
-                        <input type="radio" name="activity" value="🍕 шеф кебаб или что-то похуже">
-                        🍕 хаваем (ты тоже)
+                        <input type="radio" name="activity" value="🎨 Творческий вечер (лепим из глины или рисуем под вино/сочок)">
+                        🎨 лепка / рисование
                     </label>
                     <label class="activity-option" onclick="selectActivity(this)">
-                        <input type="radio" name="activity" value="🚗 круги по городу с финишем на парковке у юска">
-                        🚗 катаемся под буду
+                        <input type="radio" name="activity" value="🎳 Азартный вечер в боулинг или бильярд">
+                        🎳 боулинг / бильярд
                     </label>
                     <label class="activity-option" onclick="selectActivity(this)">
                         <input type="radio" name="activity" value="🎁 тебе понравится">
@@ -267,6 +270,7 @@
                 </div>
             </div>
 
+            <!-- 3. Особые пожелания -->
             <div class="form-group">
                 <label for="wishes">3. капризы, пожелания или важные детали:</label>
                 <textarea id="wishes" placeholder="Например: хочу много сладостей, обнимашки или поехать в определенное место..."></textarea>
@@ -275,13 +279,15 @@
             <button type="submit" class="submit-btn">Отправить заявку ➔</button>
         </form>
 
+        <!-- Экран успеха -->
         <div id="successScreen" class="success-screen">
             <div style="font-size: 4rem; margin-bottom: 10px;">👑</div>
             <h2>принято, машуль!</h2>
             <p>твой дуралей уже побежал всё организовывать и готовить лучший вечер. вот что ты выбрала:</p>
             
             <div class="summary-box" id="summaryBox">
-                </div>
+                <!-- Сюда подставится инфо -->
+            </div>
             
             <p style="font-weight: 600; color: #e53e3e; font-size: 1.1rem;">люблю тебя! твой котик 😘</p>
         </div>
