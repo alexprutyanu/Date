@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Эксклюзивная бронь для моей кисы ✨</title>
+    <!-- Подключаем библиотеку для классного салюта из конфетти -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -12,8 +14,11 @@
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
+        /* Анимированный живой фон */
         body {
-            background: linear-gradient(135deg, #fff5f5, #fed7d7);
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #feada6, #f5efef);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
             color: #2d3748;
             min-height: 100vh;
             display: flex;
@@ -21,9 +26,42 @@
             align-items: center;
             padding: 20px;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* Анимации */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Летающие фоновые сердечки */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bg-heart {
+            position: absolute;
+            list-style: none;
+            opacity: 0.3;
+            animation: floatUp 12s linear infinite;
+            font-size: 1.5rem;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Анимации появления элементов */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
@@ -34,25 +72,28 @@
             50% { transform: translateY(-10px) scale(1.1); }
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3); }
-            50% { transform: scale(1.02); box-shadow: 0 15px 25px rgba(229, 62, 62, 0.5); }
-            100% { transform: scale(1); box-shadow: 0 10px 20px rgba(229, 62, 62, 0.3); }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 10px 25px rgba(229, 62, 62, 0.3); }
+            50% { box-shadow: 0 15px 35px rgba(229, 62, 62, 0.6); }
+            100% { box-shadow: 0 10px 25px rgba(229, 62, 62, 0.3); }
         }
 
-        /* Основной контейнер */
+        /* Основной контейнер с эффектом матового стекла */
         .card-container {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-radius: 30px;
             padding: 40px 30px;
             width: 100%;
             max-width: 600px;
-            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
             animation: fadeIn 1s ease-out;
             text-align: center;
             position: relative;
+            z-index: 2;
+            transition: transform 0.2s ease-out;
         }
 
         /* Интерактивное сердечко с подсказкой */
@@ -63,19 +104,20 @@
         }
 
         .heart-icon {
-            font-size: 3.5rem;
+            font-size: 3.8rem;
             color: #e53e3e;
             animation: float 3s ease-in-out infinite;
             display: inline-block;
+            filter: drop-shadow(0 5px 10px rgba(229, 62, 62, 0.3));
         }
 
         .heart-tooltip {
             visibility: hidden;
-            background-color: #742a2a;
+            background: rgba(116, 42, 42, 0.95);
             color: #fff;
             text-align: center;
-            border-radius: 8px;
-            padding: 8px 12px;
+            border-radius: 12px;
+            padding: 8px 14px;
             position: absolute;
             z-index: 10;
             bottom: 125%;
@@ -84,24 +126,26 @@
             font-size: 0.9rem;
             white-space: nowrap;
             opacity: 0;
-            transition: opacity 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
         }
 
         .heart-container:hover .heart-tooltip {
             visibility: visible;
             opacity: 1;
+            transform: translateX(-50%) translateY(-5px);
         }
 
         h1 {
-            font-size: 2.2rem;
-            color: #9b2c2c;
-            margin-bottom: 10px;
+            font-size: 2.3rem;
+            color: #8c1d1d;
+            margin-bottom: 8px;
+            font-weight: 800;
         }
 
         .subtitle {
-            font-size: 1.1rem;
-            color: #4a5568;
+            font-size: 1.05rem;
+            color: #5a6578;
             margin-bottom: 30px;
             font-style: italic;
         }
@@ -122,24 +166,25 @@
             font-weight: 600;
             margin-bottom: 10px;
             color: #742a2a;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
         }
 
         input[type="date"], textarea {
             width: 100%;
             padding: 15px;
-            border: 2px solid #feb2b2;
-            border-radius: 15px;
+            border: 2px solid #fbcfe8;
+            border-radius: 16px;
             font-size: 1rem;
-            background-color: #fff;
+            background-color: rgba(255, 255, 255, 0.9);
             color: #2d3748;
             outline: none;
             transition: all 0.3s ease;
         }
 
         input[type="date"]:focus, textarea:focus {
-            border-color: #e53e3e;
-            box-shadow: 0 0 10px rgba(229, 62, 62, 0.2);
+            border-color: #f43f5e;
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.25);
+            background-color: #fff;
         }
 
         textarea {
@@ -155,20 +200,23 @@
         }
 
         .activity-option {
-            background: #fff;
-            border: 2px solid #feb2b2;
-            border-radius: 15px;
-            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #fbcfe8;
+            border-radius: 18px;
+            padding: 16px;
             text-align: center;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            font-weight: 500;
+            font-weight: 600;
+            color: #4a5568;
+            user-select: none;
         }
 
         .activity-option:hover {
-            transform: translateY(-3px);
-            border-color: #f56565;
-            background-color: #fff5f5;
+            transform: translateY(-4px);
+            border-color: #f43f5e;
+            background-color: #fff5f8;
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.15);
         }
 
         .activity-option input[type="radio"] {
@@ -176,61 +224,85 @@
         }
 
         .activity-option.selected {
-            background: linear-gradient(135deg, #feb2b2, #f56565);
+            background: linear-gradient(135deg, #f43f5e, #fb7185);
             color: white;
-            border-color: #e53e3e;
-            box-shadow: 0 5px 15px rgba(245, 101, 101, 0.4);
+            border-color: #e11d48;
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
+            transform: scale(1.02);
         }
 
-        /* Кнопка */
+        /* Сочная анимированная кнопка */
         .submit-btn {
             width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #f56565, #e53e3e);
+            padding: 18px;
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
             color: white;
             border: none;
             border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: 600;
+            font-size: 1.25rem;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
             margin-top: 10px;
             opacity: 0;
-            animation: fadeIn 0.8s ease-out 0.8s forwards, pulse 2s infinite 1.6s;
+            animation: fadeIn 0.8s ease-out 0.8s forwards, pulseGlow 2s infinite 1.6s;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            background: linear-gradient(135deg, #e11d48, #be123c);
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
         }
 
         /* Экран успеха */
         .success-screen {
             display: none;
             text-align: center;
-            animation: fadeIn 0.5s ease-out;
+            animation: fadeIn 0.6s ease-out;
         }
 
         .success-screen h2 {
-            color: #9b2c2c;
-            font-size: 1.8rem;
+            color: #8c1d1d;
+            font-size: 2rem;
             margin-bottom: 15px;
+            font-weight: 800;
         }
 
         .summary-box {
-            background: #fff5f5;
-            border: 2px dashed #f56565;
-            border-radius: 15px;
-            padding: 20px;
+            background: rgba(255, 241, 242, 0.9);
+            border: 2px dashed #fda4af;
+            border-radius: 20px;
+            padding: 22px;
             text-align: left;
-            margin: 20px 0;
-            font-size: 1.05rem;
-            line-height: 1.6;
+            margin: 25px 0;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
         }
 
         .summary-box strong {
-            color: #e53e3e;
+            color: #e11d48;
         }
     </style>
 </head>
 <body>
 
-    <div class="card-container">
+    <!-- Анимированные фоновые сердечки -->
+    <ul class="bg-hearts">
+        <li class="bg-heart" style="left: 10%; animation-delay: 0s;">💖</li>
+        <li class="bg-heart" style="left: 20%; animation-delay: 2s; font-size: 2rem;">✨</li>
+        <li class="bg-heart" style="left: 35%; animation-delay: 4s;">🌸</li>
+        <li class="bg-heart" style="left: 50%; animation-delay: 1s; font-size: 2.5rem;">💕</li>
+        <li class="bg-heart" style="left: 65%; animation-delay: 3s;">✨</li>
+        <li class="bg-heart" style="left: 80%; animation-delay: 5s;">💗</li>
+        <li class="bg-heart" style="left: 90%; animation-delay: 2.5s; font-size: 1.8rem;">🌸</li>
+    </ul>
+
+    <div class="card-container" id="card">
         <!-- Экран формы -->
         <form id="dateForm" onsubmit="submitForm(event)">
             <div class="heart-container">
@@ -239,7 +311,7 @@
             </div>
             
             <h1>привет, кися</h1>
-            <p class="subtitle">Официальный сервис планирования свиданий</p>
+            <p class="subtitle">Официальный сервис планирования идеальных свиданий</p>
 
             <!-- 1. Выбор даты -->
             <div class="form-group">
@@ -247,7 +319,7 @@
                 <input type="date" id="dateInput" required>
             </div>
 
-            <!-- 2. Выбор деятельности (ОБНОВЛЕННЫЕ КАТЕГОРИИ) -->
+            <!-- 2. Выбор деятельности -->
             <div class="form-group">
                 <label>2. что будем делать:</label>
                 <div class="activities-grid">
@@ -281,15 +353,15 @@
 
         <!-- Экран успеха -->
         <div id="successScreen" class="success-screen">
-            <div style="font-size: 4rem; margin-bottom: 10px;">👑</div>
+            <div style="font-size: 4.5rem; margin-bottom: 10px; animation: float 3s ease-in-out infinite;">👑</div>
             <h2>принято, машуль!</h2>
-            <p>твой дуралей уже побежал всё организовывать и готовить лучший вечер. вот что ты выбрала:</p>
+            <p style="color: #4a5568; font-size: 1.05rem;">твой дуралей уже побежал всё организовывать и готовить лучший вечер. вот что ты выбрала:</p>
             
             <div class="summary-box" id="summaryBox">
                 <!-- Сюда подставится инфо -->
             </div>
             
-            <p style="font-weight: 600; color: #e53e3e; font-size: 1.1rem;">люблю тебя! твой котик 😘</p>
+            <p style="font-weight: 700; color: #e11d48; font-size: 1.2rem;">люблю тебя! твой котик 😘</p>
         </div>
     </div>
 
@@ -318,7 +390,17 @@
 
             document.getElementById('summaryBox').innerHTML = summaryHTML;
 
-            // Настроенная отправка в Telegram
+            // Запуск салюта из конфетти!
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#f43f5e', '#fb7185', '#fda4af', '#fff']
+                });
+            }
+
+            // Отправка в Telegram
             const token = '8823350626:AAG-zWOoxbdB8z8eydvW-851XHQhY6pphWE'; 
             const chatId = '1579636278';   
             
@@ -333,6 +415,7 @@
             document.getElementById('successScreen').style.display = 'block';
         }
 
+        // Ограничение прошлых дат
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('dateInput').setAttribute('min', today);
     </script>
